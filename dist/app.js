@@ -5,13 +5,17 @@ const normalize = value => value.toLowerCase().normalize('NFD').replace(/[\u0300
 const sorted = [...guides].sort((a, b) => a.name.localeCompare(b.name, 'vi') || a.id - b.id);
 const state = { query: '', variant: 'all', sort: 'name' };
 const path = (guide, kind) => `assets/${guide.id}/${kind}.webp`;
+const showOriginalPortraits = new URLSearchParams(location.search).get('avatar') === 'original';
+const portraitPath = guide => showOriginalPortraits
+  ? path(guide, 'portrait')
+  : `assets/${guide.id}/portrait-restored.jpg`;
 const sourcePath = guide => `assets/${guide.id}/source.jpg`;
 const subtitle = guide => [guide.variant, guide.build].filter(Boolean).join(' · ');
 const displayName = guide => [guide.name, subtitle(guide)].filter(Boolean).join(' — ');
 
 function card(guide) {
   return `<a class="character" href="#guide/${guide.id}" aria-label="${displayName(guide)}">
-    <div class="character-art"><img src="${path(guide, 'portrait')}" alt="" loading="lazy" width="104" height="104"><small>${guide.level}</small></div>
+    <div class="character-art"><img src="${portraitPath(guide)}" alt="" loading="lazy" width="104" height="104"><small>${guide.level}</small></div>
     <div class="character-body"><strong>${guide.name}</strong><span>${subtitle(guide) || 'Bản thường'}</span></div></a>`;
 }
 
@@ -22,7 +26,7 @@ function renderIndex() {
     <section class="hero">
       <div class="shell hero-inner">
         <div class="hero-copy"><p class="eyebrow"><span></span> BURNING WILL</p><h1>Cẩm nang<br><em>Hải Trình.</em></h1><p>Tra cứu cách cộng kỹ năng, chọn ngọc và lên trang bị cho từng phiên bản tướng.</p><a class="primary" href="#tuong">Khám phá tướng</a></div>
-        <div class="hero-art" aria-hidden="true"><div class="orbit"></div><span class="compass">✦</span>${featured.map(guide => `<img src="${path(guide, 'portrait')}" alt="" width="160" height="160">`).join('')}</div>
+        <div class="hero-art" aria-hidden="true"><div class="orbit"></div><span class="compass">✦</span>${featured.map(guide => `<img src="${portraitPath(guide)}" alt="" width="160" height="160">`).join('')}</div>
       </div>
     </section>
     <section class="shell directory" id="tuong" aria-labelledby="directory-title">
@@ -81,7 +85,7 @@ function renderGuide(guide) {
   const related = guides.filter(item => item.name === guide.name && item !== guide);
   main.innerHTML = `<div class="shell detail">
     <a class="back" href="#tuong">‹ Danh sách tướng</a>
-    <div class="profile"><img src="${path(guide, 'portrait')}" alt="" width="120" height="120"><div>
+    <div class="profile"><img src="${portraitPath(guide)}" alt="" width="120" height="120"><div>
       <p class="eyebrow">${subtitle(guide) || 'GUIDE TƯỚNG'}</p><h1 id="guide-title" tabindex="-1">${guide.name}</h1><p class="profile-meta">Cấp ${guide.level}</p></div></div>
     ${related.length ? `<nav class="related" aria-label="Guide khác của tướng">Guide khác: ${related.map(item => `<a href="#guide/${item.id}">${subtitle(item) || 'Bản thường'}</a>`).join('')}</nav>` : ''}
     <nav class="jump" aria-label="Các mục trong guide"><button data-jump="tree">Kỹ năng</button><button data-jump="gear">Trang bị</button><button data-jump="souls">Phụ hồn</button><button data-jump="gems">Ngọc</button><a class="source-link" href="${sourcePath(guide)}" target="_blank" rel="noopener">Mở ảnh gốc đầy đủ</a></nav>

@@ -54,6 +54,10 @@ select{padding:8px 12px}
 .character:hover,.character:focus-visible{transform:translateY(-3px);border-color:var(--gold)}
 .character-art{display:grid;place-items:center;position:relative;min-height:124px;background:radial-gradient(ellipse at center,#44635c,#20343a 70%);overflow:hidden}
 .character-art img,.profile img{border-radius:50%;object-fit:cover;border:2px solid #c5ab73}
+/* Center the white disc inside the circular frame without changing the source portraits. */
+img[src$="/portrait-restored.jpg"]{object-view-box:inset(8%)}
+img[src="assets/40/portrait-restored.jpg"]{object-view-box:inset(10% 13% 10% 7%)}
+img[src="assets/44/portrait-restored.jpg"]{object-view-box:inset(10% 6% 10% 14%)}
 .character-art small{position:absolute;right:8px;top:8px;background:#111e24;color:var(--gold);border:1px solid #726449;border-radius:6px;font-size:12px;font-weight:750;padding:1px 5px}
 .character-body{padding:10px 10px 12px;display:grid;gap:2px}
 .character-body strong{font-weight:750;line-height:1.2}
