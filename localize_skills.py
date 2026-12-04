@@ -1,4 +1,5 @@
 from pathlib import Path
+import json
 import numpy as np
 import cv2 as cv
 from PIL import Image, ImageDraw, ImageFont
@@ -86,9 +87,12 @@ for guide, groups in REFERENCES.items():
                 templates[kind].append(descriptor(tile))
 
 colors = dict(blue='#285866',red='#7b292f',orange='#844817')
+catalog = {}
 for guide in range(1,57):
     im,x0,dx,y0,dy = chart(guide)
     pixels = np.array(im)
+    end_x = min(im.width, round(x0+4*dx+.59*dx))
+    skills = []
     draw = ImageDraw.Draw(im)
     beige = '#f2e6c7'
     cover_x = round(x0-.51*dx)
@@ -112,12 +116,19 @@ for guide in range(1,57):
             kind = known if known is not None else max(
                 options, key=lambda k: max(np.sum(target*sample) for sample in templates[k])
             )
+            if kind in (0, 4, 5):
+                skills.append({
+                    'id': f'{row + 1}-{col + 1}', 'type': {0: 'active', 4: 'ultimate', 5: 'finisher'}[kind],
+                    'level': level, 'column': col + 1, 'x': round(100*x/end_x, 3),
+                    'y': round(100*y/im.height, 3),
+                    'width': round(100*dx*.72/end_x, 3), 'height': round(100*dy*.82/im.height, 3),
+                })
             left, top, right, lower = box
             padding = round(dy*.067)
             draw.rounded_rectangle((left-padding,top-3,right+padding,lower+3),
                                    radius=4,fill=colors[group])
             draw.text(((box[0]+box[2])/2,(box[1]+box[3])/2),TYPES[kind],font=badge_font,fill='#fff6dc',anchor='mm')
-    end_x = min(im.width, round(x0+4*dx+.59*dx))
+    catalog[str(guide)] = skills
     im.crop((0,0,end_x,im.height)).save(ASSETS/str(guide)/'tree-vi.webp',quality=94)
 
     im = asset(guide,'equipped',160)
@@ -138,4 +149,5 @@ for guide in range(1,57):
             hand.rounded_rectangle((radius*.34,radius*1.51,radius*1.66,radius*2),
                                    radius=4,fill='#844817')
         crop.resize((108,108),Image.Resampling.LANCZOS).save(ASSETS/str(guide)/f'skill-slot-{i+1}.webp',quality=94)
-print('Localized 56 skill trees and generated 224 slot images.')
+(ASSETS.parent/'skill-catalog.json').write_text(json.dumps(catalog, separators=(',', ':'))+'\n', encoding='utf-8')
+print('Localized 56 skill trees and generated skill catalog and 224 slot images.')

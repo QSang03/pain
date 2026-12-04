@@ -1,0 +1,19 @@
+{
+  "name": "pain",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-04",
+  "workers_dev": false,
+  "keep_vars": true,
+  "d1_databases": [
+    {
+      "binding": "GUIDE_DB",
+      "database_name": "pain-db",
+      "database_id": "d436766f-41e6-491b-8456-2a93bcf78a95"
+    }
+  ],
+  "assets": {
+    "directory": "./dist/",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  }
+}

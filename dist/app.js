@@ -68,7 +68,7 @@ function renderCards() {
 
 const sections = [
   ['tree', 'Cây kỹ năng', 'Điểm cộng và liên kết kỹ năng theo từng mốc cấp.'],
-  ['equipped', 'Kỹ năng mang theo', 'Bộ kỹ năng được chọn trong phương án gốc.'],
+  ['equipped', 'Kỹ năng mang theo', 'Bốn ô kỹ năng được dùng cho phương án này.'],
   ['books', 'Sách kỹ năng', 'Số sách cần phân bổ theo từng loại.'],
   ['gear', 'Trang bị đề xuất', 'Bộ trang bị dùng trong phương án.'],
   ['souls', 'Phụ hồn đề xuất', 'Các ô phụ hồn nên lắp.'],
@@ -89,12 +89,17 @@ function renderGuide(guide) {
       <p class="eyebrow">${subtitle(guide) || 'GUIDE TƯỚNG'}</p><h1 id="guide-title" tabindex="-1">${guide.name}</h1><p class="profile-meta">Cấp ${guide.level}</p></div></div>
     ${related.length ? `<nav class="related" aria-label="Guide khác của tướng">Guide khác: ${related.map(item => `<a href="#guide/${item.id}">${subtitle(item) || 'Bản thường'}</a>`).join('')}</nav>` : ''}
     <nav class="jump" aria-label="Các mục trong guide"><button data-jump="tree">Kỹ năng</button><button data-jump="gear">Trang bị</button><button data-jump="souls">Phụ hồn</button><button data-jump="gems">Ngọc</button><a class="source-link" href="${sourcePath(guide)}" target="_blank" rel="noopener">Mở ảnh gốc đầy đủ</a></nav>
+    ${editorToolbar(guide)}
     <div class="guide-layout">${panel(guide, sections[0])}<div class="guide-side">${sections.slice(1).map(section => panel(guide, section)).join('')}</div></div>
     <p class="source-note">Ảnh gốc giữ nguyên mọi chi tiết, gồm các nhánh kỹ năng và ghi chú của tác giả. Tên kỹ năng không được ghi trong ảnh gốc.</p>
   </div>`;
 }
 
 function renderRoute() {
+  if (guideDraft && currentGuide()?.id !== guideDraft.id) {
+    guideDraft = null;
+    pickedSkill = null;
+  }
   const equipment = location.hash.match(/^#trang-bi(?:\/(60|80|100))?$/);
   document.querySelectorAll('[data-nav]').forEach(link => {
     if (link.dataset.nav === (equipment ? 'equipment' : 'guides')) link.setAttribute('aria-current', 'page');
@@ -130,5 +135,6 @@ zoom.addEventListener('click', event => { if (event.target === zoom) zoom.close(
 zoom.addEventListener('keydown', event => { if (event.key === 'Escape') zoom.close(); });
 window.addEventListener('hashchange', renderRoute);
 renderRoute();
+bindGuideEditor();
 
 

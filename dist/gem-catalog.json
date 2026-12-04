@@ -1,0 +1,170 @@
+[
+  {
+    "id": "rage-kill",
+    "name": "Hồi nộ",
+    "info": "Hạ địch hồi 9 điểm nộ.",
+    "image": "assets/gem-library/rage-kill.webp"
+  },
+  {
+    "id": "y",
+    "name": "Sát thương chí mạng",
+    "info": "Tăng 4,3% sát thương chí mạng.",
+    "image": "assets/gem-library/y.webp"
+  },
+  {
+    "id": "j",
+    "name": "Chính nghĩa",
+    "info": "Tăng 3,5% sát thương lên Hải Tặc.",
+    "image": "assets/gem-library/j.webp"
+  },
+  {
+    "id": "p",
+    "name": "Xuyên thấu",
+    "info": "Giảm 52 điểm phòng thủ của mục tiêu.",
+    "image": "assets/gem-library/p.webp"
+  },
+  {
+    "id": "m",
+    "name": "Chính xác",
+    "info": "Tăng 35 điểm chính xác.",
+    "image": "assets/gem-library/m.webp"
+  },
+  {
+    "id": "r",
+    "name": "Kháng tính",
+    "info": "Tăng 9% kháng mọi thuộc tính.",
+    "image": "assets/gem-library/r.webp"
+  },
+  {
+    "id": "x",
+    "name": "Kháng sát thương chí mạng",
+    "info": "Tăng 4,3% kháng sát thương chí mạng.",
+    "image": "assets/gem-library/x.webp"
+  },
+  {
+    "id": "z",
+    "name": "Sát thương thuộc tính",
+    "info": "Tăng 4% sát thương thuộc tính.",
+    "image": "assets/gem-library/z.webp"
+  },
+  {
+    "id": "d",
+    "name": "Phòng ngự",
+    "info": "Tăng 80 điểm phòng ngự.",
+    "image": "assets/gem-library/d.webp"
+  },
+  {
+    "id": "q",
+    "name": "Phá kích",
+    "info": "Tăng 36 điểm phá kích.",
+    "image": "assets/gem-library/q.webp"
+  },
+  {
+    "id": "g",
+    "name": "Hồi máu",
+    "info": "Hồi 630 máu sau khi hạ địch.",
+    "image": "assets/gem-library/g.webp"
+  },
+  {
+    "id": "c",
+    "name": "Chí mạng",
+    "info": "Tăng 26 điểm chí mạng.",
+    "image": "assets/gem-library/c.webp"
+  },
+  {
+    "id": "b",
+    "name": "Chặn đòn",
+    "info": "Tăng 36 điểm chặn đòn.",
+    "image": "assets/gem-library/b.webp"
+  },
+  {
+    "id": "e",
+    "name": "Né đòn",
+    "info": "Tăng 35 điểm né.",
+    "image": "assets/gem-library/e.webp"
+  },
+  {
+    "id": "k",
+    "name": "Kháng chí mạng",
+    "info": "Tăng 26 điểm kháng chí mạng.",
+    "image": "assets/gem-library/k.webp"
+  },
+  {
+    "id": "h",
+    "name": "Sinh mệnh",
+    "info": "Tăng 970 máu.",
+    "image": "assets/gem-library/h.webp"
+  },
+  {
+    "id": "a",
+    "name": "Công kích",
+    "info": "Tăng 80 điểm tấn công.",
+    "image": "assets/gem-library/a.webp"
+  },
+  {
+    "id": "n",
+    "name": "Nộ khí",
+    "info": "Tăng 4,5 điểm nộ ban đầu.",
+    "image": "assets/gem-library/n.webp"
+  },
+  {
+    "id": "victory",
+    "name": "Thắng lợi",
+    "info": "Khi chiến thắng, hồi 525 máu.",
+    "image": "assets/gem-library/victory.webp"
+  },
+  {
+    "id": "leech",
+    "name": "Hấp huyết",
+    "info": "Chuyển 1,4% sát thương gây ra thành máu bản thân.",
+    "image": "assets/gem-library/leech.webp"
+  },
+  {
+    "id": "l",
+    "name": "Trị thương",
+    "info": "Tăng 9% lượng hồi máu.",
+    "image": "assets/gem-library/l.webp"
+  },
+  {
+    "id": "recovery",
+    "name": "Hồi phục",
+    "info": "Hồi 210 máu mỗi lượt.",
+    "image": "assets/gem-library/recovery.webp"
+  },
+  {
+    "id": "s",
+    "name": "Tốc độ",
+    "info": "Ảnh nguồn không ghi mức tăng tốc độ.",
+    "image": "assets/gem-library/s.webp"
+  },
+  {
+    "id": "navy",
+    "name": "Khô lâu",
+    "info": "Tăng 3,5% sát thương lên Hải Quân.",
+    "image": "assets/gem-library/navy.webp"
+  },
+  {
+    "id": "u",
+    "name": "Nhanh nhẹn",
+    "info": "Ngọc đã có trong các guide gốc.",
+    "image": "assets/gems/u.webp"
+  },
+  {
+    "id": "f",
+    "name": "Cường kiện",
+    "info": "Ngọc đã có trong các guide gốc.",
+    "image": "assets/gems/f.webp"
+  },
+  {
+    "id": "v",
+    "name": "Định mệnh",
+    "info": "Ngọc đã có trong các guide gốc.",
+    "image": "assets/gems/v.webp"
+  },
+  {
+    "id": "w",
+    "name": "Báo thù",
+    "info": "Ngọc đã có trong các guide gốc.",
+    "image": "assets/gems/w.webp"
+  }
+]

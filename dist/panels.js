@@ -15,6 +15,11 @@ function tiles(kind, items) {
 
 function buildPanel(guide, kind) {
   const i = guide.id - 1;
+  const editing = guideEditor.admin && guideDraft?.id === guide.id;
+  const saved = editorialBuild(guide);
+  if (kind === 'tree' && editing) return editableTree(guide);
+  if (kind === 'equipped' && saved) return configuredSlots(guide, saved.slots, editing);
+  if (kind === 'gems' && saved) return equipmentGems(guide, saved.gems, editing);
   if (kind === 'tree') return `<button type="button" class="skill-source" data-zoom-skill aria-label="Phóng to cây kỹ năng">
     <img src="${path(guide, 'tree-vi')}?v=5" alt="Cây kỹ năng của ${guide.name}, có nhãn tiếng Việt">
   </button>`;
