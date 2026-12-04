@@ -4,8 +4,13 @@
 .editor-toolbar p:empty,.editor-form p:empty{display:none}
 .editor-toolbar button,.editor-form button,.editor-dialog [data-remove-gem]{padding:6px 10px;border:1px solid #638983;border-radius:7px;background:#203f3e;color:var(--ink)}
 .editor-toolbar button[data-editor=save],.editor-form button{background:var(--gold);color:#261e11}
-.editable-tree{position:relative;overflow:hidden;border-radius:8px}
+.editable-tree{position:relative;display:block;overflow:hidden;border-radius:8px}
 .editable-tree>img{width:100%;display:block;height:auto}
+.zoom-content [data-tree-plot]{width:min(83vw,760px)}
+.zoom-content [data-tree-plot]>img{width:100%}
+.skill-equipped-marker{position:absolute;transform:translate(-50%,-50%);border:2px solid #ffe099;border-radius:16%;box-shadow:0 0 0 1px #684517;background:#ffc97816}
+.skill-slot-badge{position:absolute;bottom:-4px;right:-5px;display:grid;place-items:center;width:1.4em;height:1.4em;border:1px solid #684517;border-radius:50%;background:#ffe099;color:#231508;font-size:clamp(10px,1.6vw,15px);font-weight:800;line-height:1;pointer-events:none}
+.panel .skill-tree-key{margin:7px 0 0;font-size:13px;color:var(--muted)}
 .skill-hotspot{position:absolute;transform:translate(-50%,-50%);padding:0;border:2px solid #d3f9ff;border-radius:12%;background:#b2f3ef19;cursor:grab;touch-action:manipulation}
 .skill-hotspot[aria-pressed=true]{outline:3px solid #ffcc71;background:#ffcc7130;z-index:1}
 .editor-hint{margin:8px 0 0!important;color:var(--muted)}

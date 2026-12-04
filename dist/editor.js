@@ -36,22 +36,44 @@ function skillThumbnail(guide, skill) {
   return `<span class="chosen-skill-icon" aria-hidden="true" style="background-image:url('${path(guide, 'tree-vi')}?v=5');background-size:${10000 / skill.width}% ${10000 / skill.height}%;background-position:${x}% ${y}%"></span>`;
 }
 
-function editableTree(guide) {
-  return `<div class="editable-tree"><img src="${path(guide, 'tree-vi')}?v=5" alt="Cây kỹ năng ${guide.name}">
-    ${(guideEditor.skills[guide.id] || []).map(skill => `<button type="button" class="skill-hotspot" draggable="true"
-      data-skill="${skill.id}" aria-pressed="false" title="${skillLabel(skill)}" aria-label="Chọn ${skillLabel(skill)}"
-      style="left:${skill.x}%;top:${skill.y}%;width:${skill.width}%;height:${skill.height}%"></button>`).join('')}
-  </div><p class="editor-hint">Kéo kỹ năng được viền vào ô đích. Trên điện thoại, chạm kỹ năng rồi chạm ô muốn đặt.</p>`;
+function displayedSkillId(guide, slot, index) {
+  return slot === 'default' ? defaultSkillSlots[guide.id]?.[index] : slot;
+}
+
+function markedTree(guide, slots, editing) {
+  const carried = new Map();
+  const skills = guideEditor.skills[guide.id] || [];
+  const costs = detail.COST_ROWS[guide.id - 1].split(',');
+  slots.forEach((slot, index) => {
+    const id = displayedSkillId(guide, slot, index);
+    if (id && (slot !== 'default' || costs[index] !== '-') && !carried.has(id)) carried.set(id, index + 1);
+  });
+  const markers = skills.filter(skill => editing || carried.has(skill.id)).map(skill => {
+    const position = `left:${skill.x}%;top:${skill.y}%;width:${skill.width}%;height:${skill.height}%`;
+    const number = carried.get(skill.id);
+    const badge = number ? `<span class="skill-slot-badge">${number}</span>` : '';
+    const label = `${skillLabel(skill)}${number ? ` · Đang mang ở ô ${number}` : ''}`;
+    if (!editing) return `<span class="skill-equipped-marker" style="${position}" title="${label}" aria-label="${label}">${badge}</span>`;
+    return `<button type="button" class="skill-hotspot${number ? ' skill-equipped-marker' : ''}" draggable="true"
+      data-skill="${skill.id}" aria-pressed="false" title="${label}" aria-label="Chọn ${label}"
+      style="${position}">${badge}</button>`;
+  }).join('');
+  const plot = `<span class="editable-tree" data-tree-plot><img src="${path(guide, 'tree-vi')}?v=5" alt="Cây kỹ năng ${guide.name}">${markers}</span>`;
+  const missing = slots.some((slot, index) => slot === 'default' && costs[index] !== '-' && !skills.some(skill => skill.id === displayedSkillId(guide, slot, index)));
+  return `${editing ? plot : `<button type="button" class="skill-source" data-zoom-skill aria-label="Phóng to cây kỹ năng">${plot}</button>`}
+    ${editing ? '<p class="editor-hint">Kéo kỹ năng được viền vào ô đích. Trên điện thoại, chạm kỹ năng rồi chạm ô muốn đặt.</p>' : ''}
+    ${carried.size ? '<p class="skill-tree-key">Số trên cây là ô đang mang theo.</p>' : ''}
+    ${missing && skills.length ? '<p class="skill-tree-key">Một số ô gốc chưa đối chiếu chắc chắn nên không đánh dấu.</p>' : ''}`;
 }
 
 function configuredSlots(guide, slots, editing) {
   const available = guideEditor.skills[guide.id] || [];
   const costs = detail.COST_ROWS[guide.id - 1].split(',');
   return `<ol class="configured-slots">${slots.map((slot, index) => {
-    const skill = available.find(item => item.id === slot);
+    const skill = available.find(item => item.id === displayedSkillId(guide, slot, index));
     const defaultFilled = slot === 'default' && costs[index] !== '-';
-    const content = `${skill ? skillThumbnail(guide, skill) : defaultFilled ? `<img src="${sectionIcon(guide.id, 'skill-slot', index + 1)}" alt="">` : ''}
-      <span><small>Ô kỹ năng ${index + 1}</small><strong>${skill ? skillLabel(skill) : defaultFilled ? `${costs[index]} hồn ngọc · Bản gốc` : 'Ô trống'}</strong></span>`;
+    const content = `${defaultFilled ? `<img src="${sectionIcon(guide.id, 'skill-slot', index + 1)}" alt="">` : skill ? skillThumbnail(guide, skill) : ''}
+      <span><small>Ô kỹ năng ${index + 1}</small><strong>${skill ? skillLabel(skill) : defaultFilled ? `${costs[index]} hồn ngọc · ${slotTypes[guide.id]?.[index] || 'Bản gốc'}` : 'Ô trống'}</strong>${skill && defaultFilled ? `<small>${costs[index]} hồn ngọc · Bản gốc</small>` : ''}</span>`;
     return editing ? `<li class="configured-slot"><button type="button" data-slot="${index}" class="slot-target">${content}</button>
       ${slot !== null ? `<button type="button" class="editor-clear" data-clear-slot="${index}" aria-label="Bỏ kỹ năng ô ${index + 1}">×</button>` : ''}</li>`
       : `<li class="configured-slot">${content}</li>`;
@@ -96,8 +118,7 @@ function chooseSlot(guide, index, skillId) {
     editorMessage(index === 3 ? 'Ô 4 chỉ nhận Tuyệt kỹ.' : 'Ô 1–3 chỉ nhận Chủ động hoặc Kết liễu.');
     return;
   }
-  const oldIndex = guideDraft.slots.indexOf(skillId);
-  if (oldIndex !== -1) guideDraft.slots[oldIndex] = null;
+  guideDraft.slots = guideDraft.slots.map((slot, slotIndex) => displayedSkillId(guide, slot, slotIndex) === skillId ? null : slot);
   guideDraft.slots[index] = skillId;
   pickedSkill = null;
   refreshEditorPanels(guide, ['tree', 'equipped']);
@@ -220,7 +241,7 @@ function bindGuideEditor() {
       else editorMessage('Chọn một kỹ năng từ cây trước.');
     } else if (button.hasAttribute('data-clear-slot')) {
       guideDraft.slots[Number(button.dataset.clearSlot)] = null;
-      refreshEditorPanels(guide, ['equipped']);
+      refreshEditorPanels(guide, ['tree', 'equipped']);
     } else if (button.hasAttribute('data-gem-index')) openGemPicker(Number(button.dataset.gemIndex));
   });
   main.addEventListener('dragstart', event => {
@@ -242,14 +263,20 @@ function bindGuideEditor() {
     event.preventDefault();
     chooseSlot(guide, Number(slot.dataset.slot), event.dataTransfer.getData('text/plain'));
   });
-  Promise.all([editorRequest('api/builds'), editorRequest('skill-catalog.json'), editorRequest('gem-catalog.json')])
-    .then(([state, skills, gems]) => {
+  Promise.allSettled([editorRequest('api/builds'), editorRequest('skill-catalog.json'), editorRequest('gem-catalog.json')])
+    .then(([request, skills, gems]) => {
+      if (skills.status === 'fulfilled') guideEditor.skills = skills.value;
+      if (gems.status === 'fulfilled') guideEditor.gems = gems.value;
+      if (request.status === 'rejected') guideEditor.setupNotice = request.reason.message;
+      else {
+      const state = request.value;
       const setupNotice = state.configured ? '' : state.setup === 'cloudflare'
         ? 'Chưa có mật khẩu quản trị. Đặt secret GUIDE_ADMIN_PASSWORD trong Cloudflare Pages và triển khai lại.'
         : 'Chưa có mật khẩu quản trị. Dùng lệnh node server.mjs --setup-admin.';
-      Object.assign(guideEditor, { admin: state.isAdmin, builds: state.builds, skills, gems, setupNotice });
+      Object.assign(guideEditor, { admin: state.isAdmin, builds: state.builds, setupNotice });
+      }
       updateAuth();
       const guide = currentGuide();
       if (guide) renderGuide(guide);
-    }).catch(error => { guideEditor.setupNotice = error.message; });
+    });
 }

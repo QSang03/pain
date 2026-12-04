@@ -126,7 +126,7 @@ function renderRoute() {
 main.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (button?.matches('[data-zoom-skill], [data-zoom-item]')) {
-    zoom.querySelector('.zoom-content').replaceChildren(button.querySelector('img').cloneNode());
+    zoom.querySelector('.zoom-content').replaceChildren(button.querySelector('[data-tree-plot], img').cloneNode(true));
     zoom.showModal();
   }
     if (button?.dataset.jump) document.getElementById(button.dataset.jump).scrollIntoView({behavior:'smooth'});

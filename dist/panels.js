@@ -17,12 +17,10 @@ function buildPanel(guide, kind) {
   const i = guide.id - 1;
   const editing = guideEditor.admin && guideDraft?.id === guide.id;
   const saved = editorialBuild(guide);
-  if (kind === 'tree' && editing) return editableTree(guide);
-  if (kind === 'equipped' && saved) return configuredSlots(guide, saved.slots, editing);
+  const slots = saved?.slots || Array(4).fill('default');
+  if (kind === 'tree') return markedTree(guide, slots, editing);
+  if (kind === 'equipped') return configuredSlots(guide, slots, editing);
   if (kind === 'gems' && saved) return equipmentGems(guide, saved.gems, editing);
-  if (kind === 'tree') return `<button type="button" class="skill-source" data-zoom-skill aria-label="Phóng to cây kỹ năng">
-    <img src="${path(guide, 'tree-vi')}?v=5" alt="Cây kỹ năng của ${guide.name}, có nhãn tiếng Việt">
-  </button>`;
   if (kind === 'gear') {
     const items = detail.GEAR_SETS[i].split('/');
     return tiles(kind, gearSlots.map((meta, index) => {
@@ -46,9 +44,4 @@ function buildPanel(guide, kind) {
       label:`${count} sách`, meta:color, icon:sectionIcon(1, kind, index),
     })));
   }
-  return tiles(kind, detail.COST_ROWS[i].split(',').map((cost,index) => ({
-    label: cost === '-' ? 'Ô trống' : `${cost} hồn ngọc`,
-    meta:[`Ô kỹ năng ${index+1}`, slotTypes[guide.id]?.[index]].filter(Boolean).join(' · '),
-    icon: cost === '-' ? null : sectionIcon(guide.id, 'skill-slot', index+1),
-  })));
 }
