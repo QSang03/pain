@@ -95,6 +95,17 @@ function renderGuide(guide) {
 }
 
 function renderRoute() {
+  const equipment = location.hash.match(/^#trang-bi(?:\/(60|80|100))?$/);
+  document.querySelectorAll('[data-nav]').forEach(link => {
+    if (link.dataset.nav === (equipment ? 'equipment' : 'guides')) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+  if (equipment) {
+    renderEquipment(Number(equipment[1] || 100));
+    window.scrollTo(0, 0);
+    main.querySelector('h1').focus({ preventScroll: true });
+    return;
+  }
   const id = location.hash.match(/^#guide\/(\d+)$/)?.[1];
   const guide = guides.find(item => item.id === Number(id));
   if (guide) {
@@ -109,7 +120,7 @@ function renderRoute() {
 }
 main.addEventListener('click', event => {
   const button = event.target.closest('button');
-  if (button?.hasAttribute('data-zoom-skill')) {
+  if (button?.matches('[data-zoom-skill], [data-zoom-item]')) {
     zoom.querySelector('.zoom-content').replaceChildren(button.querySelector('img').cloneNode());
     zoom.showModal();
   }
